@@ -57,6 +57,7 @@ body {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(0.85rem, 3.5vw, 1.5rem);
+  word-break: keep-all;
 }
 
 .hero-copy {
@@ -134,7 +135,7 @@ body {
 
 .hero-headline {
   margin: 0 0 0.65rem;
-  font-size: clamp(1.2rem, 4.2vw, 1.5rem);
+  font-size: clamp(1.1rem, 4.2vw, 1.5rem);
   font-weight: 800;
   line-height: 1.35;
   color: var(--hero-text);
@@ -147,10 +148,14 @@ body {
   color: var(--hero-muted);
 }
 
-@media (max-width: 22rem) {
+@media (max-width: 30rem) {
   .hero-intro {
     grid-template-columns: 1fr;
     align-items: flex-start;
+  }
+  .hero-brand {
+    width: 100%;
+    margin-bottom: 1rem;
   }
 }
 
@@ -305,6 +310,7 @@ body {
 .section-support {
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
+  word-break: keep-all;
 }
 
 .support-lede {
