@@ -137,6 +137,7 @@ body {
   margin: 0 0 0.65rem;
   font-size: clamp(1.1rem, 4.2vw, 1.5rem);
   font-weight: 800;
+  letter-spacing: -0.09rem;
   line-height: 1.35;
   color: var(--hero-text);
 }
