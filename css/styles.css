@@ -148,14 +148,22 @@ body {
   color: var(--hero-muted);
 }
 
+.mo-br {
+  display: none;
+}
+
 @media (max-width: 30rem) {
   .hero-intro {
     grid-template-columns: 1fr;
     align-items: flex-start;
+    text-align: center;
   }
   .hero-brand {
     width: 100%;
     margin-bottom: 1rem;
+  }
+  .mo-br {
+    display: block;
   }
 }
 
