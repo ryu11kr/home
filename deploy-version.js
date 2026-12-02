@@ -1,1 +1,1 @@
-window.HOME_DEPLOY_VERSION={"build":53,"cacheName":"uxpwa-home-53","label":"빌드 53","updatedAt":"2026-12-02T10:25:10.9920281Z"};
+window.HOME_DEPLOY_VERSION={"build":54,"cacheName":"uxpwa-home-54","label":"빌드 54","updatedAt":"2026-12-02T10:26:43.9497814Z"};
