@@ -59,8 +59,7 @@ select {
 .page {
   width: min(40rem, 100%);
   margin: 0 auto;
-  padding: max(1.25rem, env(safe-area-inset-top)) 1.1rem
-    calc(1.5rem + env(safe-area-inset-bottom));
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.1rem calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .hero {
@@ -179,10 +178,12 @@ select {
     align-items: flex-start;
     text-align: center;
   }
+
   .hero-brand {
     width: 100%;
     margin-bottom: 1rem;
   }
+
   .mo-br {
     display: block;
   }
@@ -290,7 +291,7 @@ select {
 }
 
 .service-url {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.3;
