@@ -116,16 +116,3 @@ async function cacheFirst(request) {
     return new Response("오프라인", { status: 503 });
   }
 }
-
-async function staleWhileRevalidate(request) {
-  const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(request);
-  const network = fetch(request)
-    .then((response) => {
-      if (response.ok) cache.put(request, response.clone());
-      return response;
-    })
-    .catch(() => cached);
-
-  return cached || network;
-}
