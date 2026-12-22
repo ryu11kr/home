@@ -29,7 +29,7 @@ function cachePrefix() {
 
 async function loadPwaConfig() {
   try {
-    const res = await fetch("./pwa.config.json", { cache: "no-store" });
+    const res = await fetch("./pwa.config.json");
     if (res.ok) pwaConfig = await res.json();
   } catch {
     /* ignore */
@@ -425,17 +425,23 @@ function bindAppUpdateUi() {
   maybeShowAppUpdateCompleteDialog();
   bootstrapAppVersionCheck().catch(() => {});
   if (appVersionPollId) clearInterval(appVersionPollId);
-  const pollMs = isLocalDevHost() ? 3_000 : 20_000;
-  appVersionPollId = window.setInterval(() => {
+  const MIN_CHECK_GAP_MS = 60 * 1000;
+  let lastCheckAt = 0;
+  const triggerCheck = () => {
+    if (document.visibilityState !== "visible") return;
+    if (!isLocalDevHost() && Date.now() - lastCheckAt < MIN_CHECK_GAP_MS) return;
+    lastCheckAt = Date.now();
     checkAppVersionUpdate().catch(() => {});
     syncServiceWorker().catch(() => {});
-  }, pollMs);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      checkAppVersionUpdate().catch(() => {});
-      syncServiceWorker().catch(() => {});
-    }
+  };
+  const pollMs = isLocalDevHost() ? 3_000 : 5 * 60 * 1000;
+  appVersionPollId = window.setInterval(triggerCheck, pollMs);
+  document.addEventListener("visibilitychange", triggerCheck);
+  window.addEventListener("focus", triggerCheck);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted || document.visibilityState === "visible") triggerCheck();
   });
+  window.addEventListener("online", triggerCheck);
 }
 
 export async function initHomePwaUpdate() {
